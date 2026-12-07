@@ -1,0 +1,177 @@
+{
+  "canvas": {
+    "vertical_default": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "subtitle_y_ratio": 0.68,
+      "safe_margin_px": {
+        "top": 180,
+        "bottom": 360,
+        "left": 72,
+        "right": 140
+      }
+    },
+    "horizontal_optional": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "subtitle_y_ratio": 0.82,
+      "safe_margin_px": {
+        "top": 80,
+        "bottom": 120,
+        "left": 120,
+        "right": 120
+      }
+    }
+  },
+  "palette": {
+    "max_colors_per_video": 3,
+    "primary_text": "#FFFFFF",
+    "champagne_gold": "#E8D49B",
+    "champagne_gold_deep": "#C8A97E",
+    "muted_accent_peach": "#F2B89B",
+    "muted_accent_pink": "#EFC2CC",
+    "card_inactive_bg": "rgba(180, 180, 185, 0.42)",
+    "card_active_gradient": "linear-gradient(135deg, #F3E2A9 0%, #D4AF6A 100%)",
+    "dark_backdrop_overlay": "rgba(12, 12, 14, 0.72)",
+    "dot_grid_color": "rgba(255, 255, 255, 0.14)"
+  },
+  "typography": {
+    "max_chars_per_line_zh": 10,
+    "strip_trailing_punctuation": true,
+    "banned_presets": ["system_bubbles", "cartoon_fancy_text", "neon_stroke", "speaker_outline"],
+    "font_roles": {
+      "cover_and_hook": ["GuYinSong", "Noto Serif SC", "Source Han Serif SC"],
+      "formal_finance_body": ["Source Han Sans SC Bold", "Alibaba PuHuiTi", "Inter"],
+      "luxury_male_body": ["JinLingTi", "Source Han Serif SC Bold", "Smiley Sans"],
+      "luxury_female_body": ["JunYaTi", "QingKeBenYue", "Noto Serif SC"],
+      "universal_safe": ["Taipei Sans TC Beta", "PingFang SC", "Inter"],
+      "golden_quote_handwriting": ["ZhuanJiHandwriting", "Ma Shan Zheng"],
+      "magazine_en_sublabel": ["Inter Light", "Helvetica Neue Light"]
+    },
+    "base_subtitle_style": {
+      "font_size_px": 54,
+      "letter_spacing_em": 0.05,
+      "shadow": {
+        "color": "rgba(0, 0, 0, 0.75)",
+        "opacity_range": [0.6, 0.9],
+        "blur_px": 8,
+        "offset_x_px": 3,
+        "offset_y_px": 5,
+        "angle_deg": -60
+      },
+      "optional_finance_stroke": {
+        "color": "#000000",
+        "width_px": 2
+      }
+    }
+  },
+  "viral_cover_archetypes": {
+    "primary_ratio": "3:4",
+    "secondary_ratio": "9:16",
+    "headline_max_chars_zh": 8,
+    "headline_zone_height_ratio": [0.30, 0.40],
+    "text_behind_subject": true,
+    "headline_tilt_deg": [-8, -4],
+    "archetypes": {
+      "ai_tech_pop": {
+        "description": "High-contrast cyber/studio scene with glowing laptop/3D prop, giant bright yellow + white thick-outlined hook text, and optional red pointer arrow.",
+        "backdrop": "deep navy or studio dark tech scene with glowing 3D visual prop",
+        "headline_colors": ["#FFE033", "#FFFFFF"],
+        "stroke_color": "#0A0C10",
+        "accent_color": "#FF3B30"
+      },
+      "retro_magazine_poster": {
+        "description": "Warm textured cream paper backdrop, oversized tilted deep crimson headline behind speaker's head, retro physical computer prop, and deep navy bottom process strip.",
+        "backdrop": "#EFE8D8 textured editorial poster paper",
+        "headline_colors": ["#B82925"],
+        "accent_color": "#1D3E7A",
+        "surface_prop_accent": "#4E6A2E"
+      },
+      "warm_creator_desk": {
+        "description": "Bright warm creator desk background, expressive gesture, giant tilted yellow/white bold outlined hook at top, and 2-3 crisp side callout badges.",
+        "backdrop": "warm natural lit studio desk",
+        "headline_colors": ["#FFE033", "#FFFFFF"],
+        "stroke_color": "#111317"
+      }
+    }
+  },
+  "motion": {
+    "default_easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "subtitle_patterns": {
+      "stacked": {
+        "description": "Two-phase diagonal offset: clause 1 enters at center; on clause 2 appear_sec, clause 1 shifts slightly up-left while clause 2 eases in below-right.",
+        "duration_ms": 260,
+        "clause1_shift_px": [-36, -22],
+        "clause2_offset_px": [36, 24]
+      },
+      "depth_overlap": {
+        "description": "Two-phase depth overlap: clause 1 enters at 100% opacity/1.0x; on clause 2 appear_sec, clause 1 recedes to 30% opacity & 0.90x while clause 2 punches in front at 1.15x in champagne gold.",
+        "duration_ms": 280,
+        "back_opacity": 0.3,
+        "back_scale": 0.9,
+        "back_dy_px": -18,
+        "front_scale_from": 0.85,
+        "front_scale_to": 1.15,
+        "front_dy_px": 16,
+        "front_color": "#E8D49B"
+      },
+      "horizontal_shift": {
+        "description": "Two-phase locked-keyframe horizontal glide: clause 1 enters centered; on clause 2 appear_sec, both share identical start/end keyframes as clause 1 glides left and clause 2 expands right.",
+        "duration_ms": 260,
+        "clause1_shift_x_px": -110,
+        "clause2_from_x_px": -30,
+        "clause2_to_x_px": 70
+      },
+      "inline_keyword_pop": {
+        "description": "Inline phrase emphasis inside a single line using champagne gold and subtle 1.12x scale pop.",
+        "keyword_color": "#E8D49B",
+        "keyword_scale": 1.12
+      },
+      "word_pop_cascade": {
+        "description": "Rhythmic 3-4 word enumeration popping on exact word beats with diagonal/spatial stagger.",
+        "pop_scale_from": 1.25,
+        "pop_scale_to": 1.0,
+        "duration_ms": 180,
+        "stagger_offset_px": [48, 72]
+      },
+      "quote_frame_reveal": {
+        "description": "Minimalist open-corner quote bracket expanding horizontally around a hook phrase while subline slides in below.",
+        "frame_color": "#FFFFFF",
+        "frame_stroke_px": 3,
+        "highlight_color": "#E8D49B",
+        "duration_ms": 280
+      },
+      "chapter_number_flash": {
+        "description": "Full-bleed low-opacity serif numeral (01/02/03) flashing briefly before a major section title.",
+        "numeral_opacity": 0.25,
+        "flash_duration_ms": 350
+      }
+    },
+    "pattern_interrupt_interval_sec": [5, 8],
+    "camera_breathing_zoom_range": [1.0, 1.04],
+    "jump_cut_zoom_scale": 1.07,
+    "metric_impact_duration_ms": 280,
+    "metric_impact_scale": [1.28, 1.0],
+    "dissolve_transition_ms": 300
+  },
+  "sfx_map": {
+    "scene_switch": { "category": "whoosh", "gain_db": -14.5 },
+    "card_slide_in": { "category": "whoosh", "gain_db": -14.5 },
+    "metric_impact": { "category": "hit", "gain_db": -11.5 },
+    "title_punch_in": { "category": "hit", "gain_db": -11.5 },
+    "subtitle_pop": { "category": "ui_click", "gain_db": -16.5 },
+    "card_highlight": { "category": "ui_click", "gain_db": -15.0 },
+    "icon_fly_in": { "category": "water_drop", "gain_db": -17.5 },
+    "card_fold_unfold": { "category": "paper_fold", "gain_db": -14.5 },
+    "typewriter_text": { "category": "typing", "gain_db": -16.5 },
+    "suspense_buildup": { "category": "riser", "gain_db": -14.5 },
+    "split_screen_morph": { "category": "mechanical", "gain_db": -14.5 },
+    "plot_twist": { "category": "dramatic_dun", "gain_db": -11.5 }
+  },
+  "audio_mix": {
+    "speech_target_lufs": -14,
+    "ambient_bgm_db": -24
+  }
+}

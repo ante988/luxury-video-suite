@@ -4,19 +4,20 @@
       "width": 1080,
       "height": 1920,
       "fps": 30,
-      "subtitle_y_ratio": 0.68,
+      "subtitle_y_ratio_talking_head": 0.715,
+      "subtitle_y_ratio_cards": 0.72,
       "safe_margin_px": {
         "top": 180,
         "bottom": 360,
-        "left": 72,
-        "right": 140
+        "left": 64,
+        "right": 120
       }
     },
     "horizontal_optional": {
       "width": 1920,
       "height": 1080,
       "fps": 30,
-      "subtitle_y_ratio": 0.82,
+      "subtitle_y_ratio_talking_head": 0.78,
       "safe_margin_px": {
         "top": 80,
         "bottom": 120,
@@ -28,10 +29,9 @@
   "palette": {
     "max_colors_per_video": 3,
     "primary_text": "#FFFFFF",
+    "luminous_gold": "#F5C952",
     "champagne_gold": "#E8D49B",
     "champagne_gold_deep": "#C8A97E",
-    "muted_accent_peach": "#F2B89B",
-    "muted_accent_pink": "#EFC2CC",
     "card_inactive_bg": "rgba(180, 180, 185, 0.42)",
     "card_active_gradient": "linear-gradient(135deg, #F3E2A9 0%, #D4AF6A 100%)",
     "dark_backdrop_overlay": "rgba(12, 12, 14, 0.72)",
@@ -41,29 +41,47 @@
     "max_chars_per_line_zh": 10,
     "strip_trailing_punctuation": true,
     "banned_presets": ["system_bubbles", "cartoon_fancy_text", "neon_stroke", "speaker_outline"],
+    "approved_subtitle_fonts": [
+      {
+        "name_zh": "思源宋体",
+        "family": ["Source Han Serif SC", "Noto Serif SC"],
+        "role": "Primary editorial body & clean serif default"
+      },
+      {
+        "name_zh": "万事全兴体",
+        "family": ["万事全兴体", "WanShiQuanXingTi"],
+        "role": "Quiet-luxury narrative & hook emphasis"
+      },
+      {
+        "name_zh": "鼎猎宋刻体",
+        "family": ["鼎猎宋刻体", "DingLieSongKeTi"],
+        "role": "Carved-serif golden quotes & key takeaways"
+      }
+    ],
     "font_roles": {
-      "cover_and_hook": ["GuYinSong", "Noto Serif SC", "Source Han Serif SC"],
-      "formal_finance_body": ["Source Han Sans SC Bold", "Alibaba PuHuiTi", "Inter"],
-      "luxury_male_body": ["JinLingTi", "Source Han Serif SC Bold", "Smiley Sans"],
-      "luxury_female_body": ["JunYaTi", "QingKeBenYue", "Noto Serif SC"],
-      "universal_safe": ["Taipei Sans TC Beta", "PingFang SC", "Inter"],
-      "golden_quote_handwriting": ["ZhuanJiHandwriting", "Ma Shan Zheng"],
+      "subtitle_primary": ["Source Han Serif SC", "Noto Serif SC", "思源宋体"],
+      "subtitle_editorial": ["万事全兴体", "WanShiQuanXingTi"],
+      "subtitle_carved_accent": ["鼎猎宋刻体", "DingLieSongKeTi"],
+      "cover_and_hook": ["思源宋体", "Source Han Serif SC", "万事全兴体", "鼎猎宋刻体"],
       "magazine_en_sublabel": ["Inter Light", "Helvetica Neue Light"]
     },
     "base_subtitle_style": {
-      "font_size_px": 54,
-      "letter_spacing_em": 0.05,
+      "font_size_px": 72,
+      "font_weight": 700,
+      "bold": true,
+      "colored_emphasis_font_size_px": 96,
+      "colored_emphasis_font_weight": 800,
+      "colored_emphasis_scale": 1.35,
+      "letter_spacing_em": 0.04,
+      "subtle_dark_stroke_px": 2,
+      "shadow_required": true,
       "shadow": {
-        "color": "rgba(0, 0, 0, 0.75)",
-        "opacity_range": [0.6, 0.9],
-        "blur_px": 8,
-        "offset_x_px": 3,
-        "offset_y_px": 5,
-        "angle_deg": -60
-      },
-      "optional_finance_stroke": {
-        "color": "#000000",
-        "width_px": 2
+        "color": "rgba(0, 0, 0, 0.82)",
+        "opacity_range": [0.65, 0.9],
+        "blur_px": 10,
+        "offset_x_px": 4,
+        "offset_y_px": 6,
+        "angle_deg": -55
       }
     }
   },
@@ -98,63 +116,74 @@
     }
   },
   "motion": {
-    "default_easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "default_easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "entry_motion_blur_frames": 4,
     "subtitle_patterns": {
       "stacked": {
-        "description": "Two-phase diagonal offset: clause 1 enters at center; on clause 2 appear_sec, clause 1 shifts slightly up-left while clause 2 eases in below-right.",
-        "duration_ms": 260,
-        "clause1_shift_px": [-36, -22],
-        "clause2_offset_px": [36, 24]
+        "description": "Wide two-phase diagonal stagger: clause 1 enters at chest center (72px); on clause 2 appear_sec, clause 1 glides decisively up-left (-135px, -52px) while clause 2 eases in below-right (+105px, +52px, enlarged to 94px when luminous gold emphasis).",
+        "duration_ms": 220,
+        "clause1_shift_px": [-135, -52],
+        "clause2_offset_px": [105, 52],
+        "clause2_emphasis_font_size_px": 94
       },
       "depth_overlap": {
-        "description": "Two-phase depth overlap: clause 1 enters at 100% opacity/1.0x; on clause 2 appear_sec, clause 1 recedes to 30% opacity & 0.90x while clause 2 punches in front at 1.15x in champagne gold.",
-        "duration_ms": 280,
-        "back_opacity": 0.3,
-        "back_scale": 0.9,
-        "back_dy_px": -18,
-        "front_scale_from": 0.85,
-        "front_scale_to": 1.15,
-        "front_dy_px": 16,
-        "front_color": "#E8D49B"
+        "description": "Dramatic two-phase depth overlap: clause 1 enters at 100% opacity/72px; on clause 2 appear_sec, clause 1 recedes to 32% opacity & 0.86x while clause 2 punches directly on top at 1.45x (104px) in luminous gold with entry motion blur.",
+        "duration_ms": 230,
+        "back_opacity": 0.26,
+        "back_scale": 0.86,
+        "back_dy_px": -24,
+        "front_scale_from": 1.18,
+        "front_scale_to": 1.45,
+        "front_dy_px": 18,
+        "front_color": "#F5C952"
       },
       "horizontal_shift": {
-        "description": "Two-phase locked-keyframe horizontal glide: clause 1 enters centered; on clause 2 appear_sec, both share identical start/end keyframes as clause 1 glides left and clause 2 expands right.",
-        "duration_ms": 260,
-        "clause1_shift_x_px": -110,
-        "clause2_from_x_px": -30,
-        "clause2_to_x_px": 70
+        "description": "Wide two-phase locked-keyframe horizontal glide: clause 1 enters centered (72px); on clause 2 appear_sec, both share identical start/end keyframes as clause 1 glides strongly left (-165px) and clause 2 slides strongly right (+140px).",
+        "duration_ms": 220,
+        "clause1_shift_x_px": -165,
+        "clause2_from_x_px": -40,
+        "clause2_to_x_px": 140,
+        "clause2_emphasis_font_size_px": 94
       },
       "inline_keyword_pop": {
-        "description": "Inline phrase emphasis inside a single line using champagne gold and subtle 1.12x scale pop.",
-        "keyword_color": "#E8D49B",
-        "keyword_scale": 1.12
+        "description": "Commanding inline keyword pop inside a single line using luminous gold (#F5C952) at 1.38x scale (1.35x-1.45x range, ~100px) with extra-bold weight, 10px side margin, and subtle entry punch.",
+        "keyword_color": "#F5C952",
+        "keyword_scale": 1.38,
+        "keyword_scale_range": [1.35, 1.45],
+        "keyword_font_weight": 800,
+        "keyword_margin_x_px": 10
       },
       "word_pop_cascade": {
-        "description": "Rhythmic 3-4 word enumeration popping on exact word beats with diagonal/spatial stagger.",
-        "pop_scale_from": 1.25,
+        "description": "Rhythmic 3-4 word enumeration popping on exact word beats with wide diagonal stagger and crisp 1.30x->1.0x punch-in (colored emphasis words at 98px).",
+        "pop_scale_from": 1.3,
         "pop_scale_to": 1.0,
-        "duration_ms": 180,
-        "stagger_offset_px": [48, 72]
+        "base_font_size_px": 72,
+        "emphasis_font_size_px": 98,
+        "duration_ms": 170,
+        "stagger_offset_px": [95, 92],
+        "prior_beat_dim_opacity": 0.35
       },
       "quote_frame_reveal": {
-        "description": "Minimalist open-corner quote bracket expanding horizontally around a hook phrase while subline slides in below.",
-        "frame_color": "#FFFFFF",
-        "frame_stroke_px": 3,
-        "highlight_color": "#E8D49B",
-        "duration_ms": 280
+        "description": "Minimalist open-corner quote bracket expanding horizontally around a commanding 94px luminous-gold hook phrase while 56px subline slides in below.",
+        "frame_color": "#F5C952",
+        "frame_stroke_px": 4,
+        "highlight_color": "#F5C952",
+        "highlight_font_size_px": 94,
+        "duration_ms": 240
       },
       "chapter_number_flash": {
-        "description": "Full-bleed low-opacity serif numeral (01/02/03) flashing briefly before a major section title.",
-        "numeral_opacity": 0.25,
-        "flash_duration_ms": 350
+        "description": "Full-height translucent serif numeral (1/2/3 at 860px, 30% opacity) flashing dramatically behind the speaker before major section titles.",
+        "numeral_font_size_px": 860,
+        "numeral_opacity": 0.3,
+        "flash_duration_ms": 380
       }
     },
     "pattern_interrupt_interval_sec": [5, 8],
     "camera_breathing_zoom_range": [1.0, 1.04],
     "jump_cut_zoom_scale": 1.07,
-    "metric_impact_duration_ms": 280,
-    "metric_impact_scale": [1.28, 1.0],
-    "dissolve_transition_ms": 300
+    "metric_impact_duration_ms": 240,
+    "metric_impact_scale": [1.3, 1.0],
+    "dissolve_transition_ms": 260
   },
   "sfx_map": {
     "scene_switch": { "category": "whoosh", "gain_db": -14.5 },

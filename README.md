@@ -47,7 +47,7 @@ luxury-video-suite/
 ### 方式 1：一键 CLI 安装整套 Skills（推荐）
 
 ```bash
-npx skills add https://github.com/ante988/luxury-video-suite
+npx skills add ante988/luxury-video-suite
 ```
 
 ### 方式 2：手动复制到对应工具目录

@@ -26,3 +26,7 @@ Always default to the **current host runtime's built-in image generation tool** 
    - **Set 3 — `retro_magazine_poster` (复古杂志海报风)**: Warm cream textured paper (`#EFE8D8`) + retro beige CRT desktop (`AI` on screen) + massive tilted crimson headline behind head + deep navy 3-step footer.
    - **Set 4 — `warm_creator_desk` (暖调书桌干货风 · 阿甜流)**: Bright sunlit wooden creator desk + enthusiastic hand gesture + tilted yellow/white outlined hook + 3 playful side outcome pills.
 3. **Visual QA**: Inspect every generated cover to confirm exact speaker likeness, natural lighting, zero cutout edges, and crisp, accurate Chinese characters (regenerate immediately if any Chinese glyph is distorted).
+
+## Likeness Lock Rule
+
+- **Strict speaker-likeness lock**: NEVER fall back to text-only appearance descriptions when generating covers. If the user only uploaded a video, first extract a sharp front-facing hero frame, surface/register it as an active visual `file_reference`, and pass it into `image_references` for Sets 2–4 so every cover is unmistakably the real speaker.
